@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Simulador interactivo de probabilidades con una urna de bolas de colores."
+  >
+  <title>Probabilidad en una urna | Simulador interactivo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="hero">
+    <nav class="navbar container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio">UrnaProb</a>
+      <div class="nav-links">
+        <a href="#teoria">Teoría</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#conclusiones">Conclusiones</a>
+      </div>
+    </nav>
+
+    <section id="inicio" class="hero-content container">
+      <div>
+        <p class="eyebrow">Trabajo Práctico Integrador · Probabilidades</p>
+        <h1>Simulador de urna con bolas de colores</h1>
+        <p class="hero-text">
+          Configuramos la urna, realizamos extracciones aleatorias y comparamos la
+          probabilidad teórica con los resultados experimentales.
+        </p>
+        <a class="button primary" href="#simulador">Comenzar simulación</a>
+      </div>
+
+      <div class="hero-card" aria-label="Resumen del proyecto">
+        <span class="hero-icon" aria-hidden="true">🎲</span>
+        <h2>¿Qué estudiaremos?</h2>
+        <p>
+          El evento analizado será obtener al menos una bola del color elegido
+          durante una cantidad determinada de extracciones.
+        </p>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="teoria" class="section container">
+      <div class="section-heading">
+        <p class="eyebrow">01 · Introducción </p>
+        <h2>Conceptos principales</h2>
+      </div>
+
+      <div class="theory-grid">
+        <article class="card">
+          <h3>Espacio muestral</h3>
+          <p>
+            Es el conjunto de todos los resultados posibles de un experimento
+            aleatorio. En una extracción, cada bola de la urna representa un
+            resultado posible.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Probabilidad teórica</h3>
+          <p>
+            Se calcula antes de realizar el experimento, usando la cantidad de
+            casos favorables y la cantidad total de casos posibles.
+          </p>
+          <p class="formula">P(A) = casos favorables / casos posibles</p>
+        </article>
+
+        <article class="card">
+          <h3>Probabilidad experimental</h3>
+          <p>
+            Se obtiene luego de repetir muchas veces el experimento y observar
+            la frecuencia relativa del evento.
+          </p>
+          <p class="formula">Pₑ(A) = éxitos / simulaciones</p>
+        </article>
+
+        <article class="card">
+          <h3>Ley de los grandes números</h3>
+          <p>
+            Al aumentar la cantidad de simulaciones, la probabilidad
+            experimental tiende a aproximarse a la probabilidad teórica.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="simulador" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">02 · Simulación interactiva</p>
+          <h2>Configurá el experimento</h2>
+          <p>
+            Ingresá la cantidad de bolas de cada color y definí cómo se
+            realizarán las extracciones.
+          </p>
+        </div>
+
+        <div class="simulator-layout">
+          <form id="simulation-form" class="panel" novalidate>
+            <fieldset>
+              <legend>Composición de la urna</legend>
+
+              <div class="input-grid">
+                <label>
+                  <span><i class="dot red"></i> Rojas</span>
+                  <input id="red-count" type="number" min="0" max="100" value="5">
+                </label>
+
+                <label>
+                  <span><i class="dot blue"></i> Azules</span>
+                  <input id="blue-count" type="number" min="0" max="100" value="3">
+                </label>
+
+                <label>
+                  <span><i class="dot green"></i> Verdes</span>
+                  <input id="green-count" type="number" min="0" max="100" value="2">
+                </label>
+
+                <label>
+                  <span><i class="dot yellow"></i> Amarillas</span>
+                  <input id="yellow-count" type="number" min="0" max="100" value="0">
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Parámetros de la simulación</legend>
+
+              <label>
+                Color del evento
+                <select id="target-color">
+                  <option value="red">Rojo</option>
+                  <option value="blue">Azul</option>
+                  <option value="green">Verde</option>
+                  <option value="yellow">Amarillo</option>
+                </select>
+              </label>
+
+              <label>
+                Tipo de extracción
+                <select id="replacement">
+                  <option value="with">Con reposición</option>
+                  <option value="without">Sin reposición</option>
+                </select>
+              </label>
+
+              <label>
+                Extracciones por experimento
+                <input id="draws" type="number" min="1" max="20" value="1">
+              </label>
+
+              <label>
+                Cantidad de simulaciones
+                <input id="simulations" type="number" min="1" max="100000" value="1000">
+              </label>
+            </fieldset>
+
+            <div id="form-message" class="message" role="alert" aria-live="polite"></div>
+
+            <div class="button-row">
+              <button class="button primary" type="submit">Simular</button>
+              <button id="reset-button" class="button secondary" type="button">
+                Restablecer
+              </button>
+            </div>
+          </form>
+
+          <aside class="panel urn-panel">
+            <div class="urn-header">
+              <div>
+                <h3>Representación de la urna</h3>
+                <p id="urn-summary">Total: 10 bolas</p>
+              </div>
+              <span class="badge">Vista previa</span>
+            </div>
+
+            <div id="urn-stage" class="urn-stage">
+              <div id="urn" class="urn" aria-label="Representación visual de la urna"></div>
+            </div>
+
+            <div class="extraction-display" aria-live="polite">
+              <div class="extraction-heading">
+                <div>
+                  <h4>Extracción animada</h4>
+                  <p id="animation-status">Presioná “Simular” para ver salir las bolas.</p>
+                </div>
+                <span id="draw-counter" class="draw-counter">0 / 0</span>
+              </div>
+              <div
+                id="extracted-balls"
+                class="extracted-balls"
+                aria-label="Bolas extraídas en la demostración"
+              ></div>
+            </div>
+
+            <p class="small-note">
+              Para mantener la interfaz liviana, la vista muestra como máximo
+              80 bolas. Los cálculos siempre utilizan todas las cantidades.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultados" class="section container">
+      <div class="section-heading">
+        <p class="eyebrow">03 · Resultados dinámicos</p>
+        <h2>Teoría frente a experimento</h2>
+      </div>
+
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <span>Probabilidad teórica</span>
+          <strong id="theoretical-probability">—</strong>
+        </article>
+
+        <article class="metric-card">
+          <span>Probabilidad experimental</span>
+          <strong id="experimental-probability">—</strong>
+        </article>
+
+        <article class="metric-card">
+          <span>Diferencia absoluta</span>
+          <strong id="absolute-error">—</strong>
+        </article>
+
+        <article class="metric-card">
+          <span>Eventos favorables</span>
+          <strong id="success-count">—</strong>
+        </article>
+      </div>
+
+      <div class="results-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Frecuencia de colores extraídos</h3>
+              <p>Distribución observada en todas las extracciones.</p>
+            </div>
+          </div>
+          <canvas
+            id="frequency-chart"
+            width="720"
+            height="380"
+            aria-label="Gráfico de frecuencia de colores"
+          ></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Comparación y análisis</h3>
+              <p>Interpretación automática de los resultados.</p>
+            </div>
+          </div>
+
+          <div id="analysis-text" class="analysis-box">
+            Ejecutá una simulación para obtener el análisis.
+          </div>
+
+          <h4>Últimos experimentos</h4>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>N.º</th>
+                  <th>Resultado</th>
+                  <th>¿Ocurrió el evento?</th>
+                </tr>
+              </thead>
+              <tbody id="history-body">
+                <tr>
+                  <td colspan="3">Todavía no hay datos.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="conclusiones" class="section section-alt">
+      <div class="container conclusion-grid">
+        <div class="section-heading">
+          <p class="eyebrow">04 · Conclusiones</p>
+          <h2>¿Qué permite comprobar la aplicación?</h2>
+        </div>
+
+        <div class="panel conclusions">
+          <p>
+            La simulación permite observar que los resultados aleatorios pueden
+            variar en pocas repeticiones. Sin embargo, cuando se incrementa la
+            cantidad de simulaciones, la frecuencia relativa del evento suele
+            acercarse al valor calculado teóricamente.
+          </p>
+          <p>
+            También permite comparar la diferencia entre extraer con reposición
+            y sin reposición, ya que en el segundo caso la composición de la urna
+            cambia después de cada extracción.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p>UNIGRAN · Ingeniería Informática · Probabilidades</p>
+      <p>Proyecto desarrollado con HTML, CSS y JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
