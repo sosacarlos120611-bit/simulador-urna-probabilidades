@@ -79,16 +79,8 @@ Se utiliza el complemento del evento y combinaciones:
 P(al menos una) = 1 - C(N - K, n) / C(N, n)
 ```
 
+## Aplicación publicada
 
-```markdown
-![Pantalla principal](capturas/pantalla-principal.png)
-![Resultados](capturas/resultados.png)
-```
+La aplicación puede utilizarse desde el siguiente enlace:
 
-## Despliegue
-
-Enlace de la aplicación:
-
-```text
-Agregar aquí el enlace de GitHub Pages, GitLab Pages o Netlify.
-```
+[Probar el simulador de urna](https://sosacarlos120611-bit.github.io/simulador-urna-probabilidades/)
