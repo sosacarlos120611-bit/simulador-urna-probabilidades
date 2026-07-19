@@ -15,7 +15,21 @@
   <header class="hero">
     <nav class="navbar container" aria-label="Navegación principal">
       <a class="brand" href="#inicio">UrnaProb</a>
-      <div class="nav-links">
+
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Abrir menú de navegación"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div id="nav-menu" class="nav-links">
         <a href="#teoria">Teoría</a>
         <a href="#simulador">Simulador</a>
         <a href="#resultados">Resultados</a>
@@ -132,23 +146,25 @@
             <fieldset>
               <legend>Parámetros de la simulación</legend>
 
-              <label>
-                Color del evento
-                <select id="target-color">
-                  <option value="red">Rojo</option>
-                  <option value="blue">Azul</option>
-                  <option value="green">Verde</option>
-                  <option value="yellow">Amarillo</option>
-                </select>
-              </label>
+              <div class="parameter-row">
+                <label>
+                  Color objetivo
+                  <select id="target-color">
+                    <option value="red">Rojo</option>
+                    <option value="blue">Azul</option>
+                    <option value="green">Verde</option>
+                    <option value="yellow">Amarillo</option>
+                  </select>
+                </label>
 
-              <label>
-                Tipo de extracción
-                <select id="replacement">
-                  <option value="with">Con reposición</option>
-                  <option value="without">Sin reposición</option>
-                </select>
-              </label>
+                <label>
+                  Tipo de extracción
+                  <select id="replacement">
+                    <option value="with">Con reposición</option>
+                    <option value="without">Sin reposición</option>
+                  </select>
+                </label>
+              </div>
 
               <label>
                 Extracciones por experimento

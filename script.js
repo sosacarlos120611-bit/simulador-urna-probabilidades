@@ -25,6 +25,8 @@ const COLOR_CONFIG = {
   }
 };
 
+const menuToggle = document.querySelector("#menu-toggle");
+const navMenu = document.querySelector("#nav-menu");
 const form = document.querySelector("#simulation-form");
 const replacementSelect = document.querySelector("#replacement");
 const drawsInput = document.querySelector("#draws");
@@ -47,6 +49,20 @@ const successOutput = document.querySelector("#success-count");
 const analysisText = document.querySelector("#analysis-text");
 const historyBody = document.querySelector("#history-body");
 const chartCanvas = document.querySelector("#frequency-chart");
+
+function setMobileMenu(open) {
+  if (!menuToggle || !navMenu) {
+    return;
+  }
+
+  menuToggle.classList.toggle("is-active", open);
+  navMenu.classList.toggle("is-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute(
+    "aria-label",
+    open ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+  );
+}
 
 function getCounts() {
   const counts = {};
@@ -567,7 +583,29 @@ Object.values(COLOR_CONFIG).forEach((config) => {
     .addEventListener("input", updateUrnPreview);
 });
 
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    setMobileMenu(!isOpen);
+  });
+
+  navMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMobileMenu(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      setMobileMenu(false);
+    }
+  });
+}
+
 window.addEventListener("resize", () => {
+  // Al volver al escritorio, cerramos y reiniciamos el estado del menú móvil.
+  if (window.innerWidth > 620) {
+    setMobileMenu(false);
+  }
+
   // El canvas mantiene una resolución fija y se adapta visualmente con CSS.
 });
 
